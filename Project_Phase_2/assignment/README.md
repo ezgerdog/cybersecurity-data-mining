@@ -53,8 +53,16 @@ Install the required analytical libraries:
 pip install -r requirements.txt
 ```
 
-###  Running the Pipeline
-The scripts must be executed in order to maintain the data flow:
+###  Quick Start (included sample data)
+The repository ships a 20,000-row sample (`data/sample_data.csv`, Wednesday traffic: Benign + DoS). Run the model on it directly:
+```bash
+python src/feature_engineering.py --input data/sample_data.csv --output processed_data.csv
+python src/train_intrusion_detection.py
+```
+The sample only contains the **Benign** and **DoS** groups, so the report shows those two classes. Use the full dataset (below) for all six groups.
+
+###  Running the Full Pipeline
+The scripts must be executed in order, from the folder that contains the raw CIC-IDS2017 CSV files:
 
 **Step 0: Initialize Representative Sample**
 ```bash
@@ -69,12 +77,12 @@ python src/create_sampledata.py
 ```bash
 python src/cyber_cleaner.py
 ```
-* **Input:** Raw CSV files in the directory.
-* **Output:** `clean_cyber_data.csv`
+* **Input:** Raw CSV files in the current directory (its own output files are skipped).
+* **Output:** `clean_cyber_data.csv` and `label_mapping.json` (label code → attack name).
 
 **Step 2: Apply Feature Engineering**
 ```bash
-python src/feature_engineering.py --input src/clean_cyber_data.csv --output processed_data.csv
+python src/feature_engineering.py --input clean_cyber_data.csv --output processed_data.csv
 ```
 * **Arguments:** Use `--input` to specify the cleaned file and `--output` for the final processed path.
 
@@ -91,8 +99,9 @@ jupyter notebook notebooks/01_eda_overview.ipynb
 ```bash
 python src/train_intrusion_detection.py
 ```
-* **Input:** `processed_data.csv`.
-* **Output:** Detailed model performance metrics, including precision/recall for each attack family, can be found in `report/Training_Outputs.txt`.
+* **Input:** `processed_data.csv` (and `label_mapping.json` when labels are numeric). Attacks are grouped by name, so any subset of the dataset works.
+* **Options:** `--input <file>` for another processed CSV, `--no-show` to skip the plot window.
+* **Output:** `confusion_matrix.png`, plus Detailed model performance metrics, including precision/recall for each attack family, can be found in `report/Training_Outputs.txt`.
 
 ---
 

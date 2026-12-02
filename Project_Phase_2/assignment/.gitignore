@@ -15,6 +15,9 @@ venv/
 # Project Specific Data (Large Files)
 cleaned_data.csv
 processed_data.csv
+clean_cyber_data.csv
+label_mapping.json
+confusion_matrix.png
 data/*.csv
 !data/sample_data.csv
 
